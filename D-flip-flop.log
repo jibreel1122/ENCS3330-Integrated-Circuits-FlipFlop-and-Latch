@@ -1,0 +1,32 @@
+Circuit: *** SPICE deck for cell D-flip-flop{lay} from library JibreelBornat_1230873_HM2
+
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+WARNING: Node RES is floating.
+
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Direct Newton iteration for .op point succeeded.
+
+Date: Fri Jun 19 15:17:54 2026
+Total elapsed time: 0.414 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 12607
+traniter = 12579
+tranpoints = 5019
+accept = 4183
+rejected = 836
+matrix size = 24
+fillins = 12
+solver = Normal
+Thread vector: 32.0/14.7[4] 10.8/4.4[4] 2.8/1.6[2] 0.2/1.6[1]  2592/500
+Matrix Compiler1: 3.36 KB object code size  0.9/0.7/[0.4]
+Matrix Compiler2: off  [0.5]/0.7/0.6
+

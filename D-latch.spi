@@ -1,0 +1,37 @@
+*** SPICE deck for cell D-latch{lay} from library JibreelBornat_1230873_HM2
+*** Created on Mon Nov 18, 2024 07:01:58
+*** Last revised on Thu Jun 18, 2026 20:46:28
+*** Written on Fri Jun 19, 2026 15:16:59 by Electric VLSI Design System, version 9.07
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** TOP LEVEL CELL: D-latch{lay}
+Mnmos@0 net@1 clk gnd gnd NMOS L=0.4U W=2U AS=21P AD=4P PS=26.333U PD=8.7U
+Mnmos@1 net@12 net@1 D gnd NMOS L=0.4U W=2U AS=3.8P AD=4.15P PS=8.5U PD=8.75U
+Mnmos@4 notQ net@12 gnd gnd NMOS L=0.4U W=2U AS=21P AD=3.9P PS=26.333U PD=8.6U
+Mnmos@5 Q notQ gnd gnd NMOS L=0.4U W=2U AS=21P AD=3.95P PS=26.333U PD=8.65U
+Mnmos@6 Q clk net@12 gnd NMOS L=0.4U W=2U AS=4.15P AD=3.95P PS=8.75U PD=8.65U
+Mpmos@0 vdd clk net@1 vdd PMOS L=0.4U W=4U AS=4P AD=23.733P PS=8.7U PD=30.533U
+Mpmos@1 D clk net@12 vdd PMOS L=0.4U W=4U AS=4.15P AD=3.8P PS=8.75U PD=8.5U
+Mpmos@4 vdd net@12 notQ vdd PMOS L=0.4U W=4U AS=3.9P AD=23.733P PS=8.6U PD=30.533U
+Mpmos@5 vdd notQ Q vdd PMOS L=0.4U W=4U AS=3.95P AD=23.733P PS=8.65U PD=30.533U
+Mpmos@6 net@12 net@1 Q vdd PMOS L=0.4U W=4U AS=3.95P AD=4.15P PS=8.65U PD=8.75U
+
+* Spice Code nodes in cell cell 'D-latch{lay}'
+VDD   VDD  0   DC 5
+VD    D    0   PULSE(0 5 50n 1n 1n 150n 400n)
+VCLK  CLK  0   PULSE(0 5 20n 1n 1n 80n 200n)
+M1 N2   CLK  VDD  VDD  PMOS L=2u W=20u
+M2 N2   CLK  0    0    NMOS L=2u W=10u
+M3 N1   N2   D    VDD  PMOS L=2u W=20u
+M4 N1   CLK  D    0    NMOS L=2u W=10u
+M5 N1   N2   Q    VDD  PMOS L=2u W=20u
+M6 N1   CLK  Q    0    NMOS L=2u W=10u
+M7 NOTQ N1   VDD  VDD  PMOS L=2u W=20u
+M8 NOTQ N1   0    0    NMOS L=2u W=10u
+M9  Q   NOTQ VDD  VDD  PMOS L=2u W=20u
+M10 Q   NOTQ 0    0    NMOS L=2u W=10u
+.include "C5_models.txt"
+.tran 0 1.6u 0 1n
+.end
+.END
